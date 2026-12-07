@@ -352,58 +352,61 @@ menuToggle.addEventListener('click', () => {
   document.body.style.overflow = opening ? 'hidden' : '';
 });
 
-// ===== 뉴스 페이지네이션 (한 페이지에 4개씩) =====
+// ===== 뉴스 페이지네이션 (한 페이지에 4개씩, 번호는 5개씩 표시) =====
 (function () {
   const PER_PAGE = 4;
+  const VISIBLE = 5;
   const items = Array.from(document.querySelectorAll('.news-item'));
   const pagination = document.getElementById('newsPagination');
   const totalPages = Math.ceil(items.length / PER_PAGE);
   let currentPage = 1;
 
+  function btn(label, onclick, opts) {
+    const b = document.createElement('button');
+    b.className = 'page-btn' + (opts && opts.nav ? ' page-nav' : '') + (opts && opts.active ? ' active' : '');
+    b.textContent = label;
+    if (opts && opts.disabled) b.disabled = true;
+    else b.onclick = onclick;
+    return b;
+  }
+  function dots() {
+    const s = document.createElement('span');
+    s.textContent = '…';
+    s.style.cssText = 'display:inline-flex;align-items:center;padding:0 4px;color:#8a93a3;';
+    return s;
+  }
+
+  function renderPager() {
+    pagination.innerHTML = '';
+    if (totalPages <= 1) return;
+    let start = Math.max(1, Math.min(currentPage - 2, totalPages - VISIBLE + 1));
+    const end = Math.min(totalPages, start + VISIBLE - 1);
+    pagination.appendChild(btn('맨 앞', () => goTo(1), { nav: true, disabled: currentPage === 1 }));
+    pagination.appendChild(btn('이전', () => goTo(currentPage - 1), { nav: true, disabled: currentPage === 1 }));
+    for (let p = start; p <= end; p++) {
+      pagination.appendChild(btn(p, () => goTo(p), { active: p === currentPage }));
+    }
+    if (end < totalPages) {
+      if (end < totalPages - 1) pagination.appendChild(dots());
+      pagination.appendChild(btn(totalPages, () => goTo(totalPages)));
+    }
+    pagination.appendChild(btn('다음', () => goTo(currentPage + 1), { nav: true, disabled: currentPage === totalPages }));
+    pagination.appendChild(btn('맨 뒤', () => goTo(totalPages), { nav: true, disabled: currentPage === totalPages }));
+  }
+
   function render(page) {
     currentPage = page;
     items.forEach((item, idx) => {
-      const itemPage = Math.floor(idx / PER_PAGE) + 1;
-      item.style.display = (itemPage === page) ? '' : 'none';
+      item.style.display = (Math.floor(idx / PER_PAGE) + 1 === page) ? '' : 'none';
     });
-    pagination.querySelectorAll('.page-btn[data-page]').forEach(btn => {
-      btn.classList.toggle('active', parseInt(btn.dataset.page, 10) === page);
-    });
-    const prevBtn = pagination.querySelector('[data-nav="prev"]');
-    const nextBtn = pagination.querySelector('[data-nav="next"]');
-    if (prevBtn) prevBtn.disabled = (page === 1);
-    if (nextBtn) nextBtn.disabled = (page === totalPages);
+    renderPager();
   }
 
   function goTo(page) {
     if (page < 1 || page > totalPages) return;
+    const moved = page !== currentPage;
     render(page);
-    document.querySelector('.news-intro').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  if (totalPages > 1) {
-    const prevBtn = document.createElement('button');
-    prevBtn.className = 'page-btn page-nav';
-    prevBtn.dataset.nav = 'prev';
-    prevBtn.textContent = '이전';
-    prevBtn.onclick = () => goTo(currentPage - 1);
-    pagination.appendChild(prevBtn);
-
-    for (let p = 1; p <= totalPages; p++) {
-      const btn = document.createElement('button');
-      btn.className = 'page-btn';
-      btn.dataset.page = p;
-      btn.textContent = p;
-      btn.onclick = () => goTo(p);
-      pagination.appendChild(btn);
-    }
-
-    const nextBtn = document.createElement('button');
-    nextBtn.className = 'page-btn page-nav';
-    nextBtn.dataset.nav = 'next';
-    nextBtn.textContent = '다음';
-    nextBtn.onclick = () => goTo(currentPage + 1);
-    pagination.appendChild(nextBtn);
+    if (moved) document.querySelector('.news-intro').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   render(1);
