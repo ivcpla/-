@@ -821,3 +821,15 @@ nav { padding: 0 max(48px, calc((100% - 1280px) / 2 + 48px)); }
   .section-header.one-line > :last-child { justify-self: end; }
 }
 @media (max-width: 560px){ .section-header.one-line .kr { white-space: normal; } }
+
+/* =====================================================================
+   헤더 CI 로고 (2026-12-11)
+   어두운 배경: 흰색 로고 / 흰 배경(스크롤·메뉴 열림): 원본 색상 로고
+   ===================================================================== */
+.header .logo-img { height: 60px; width: auto; }
+.header .logo-img-white { display: none; }
+.header .logo-img-color { display: block; }
+.header:not(.scrolled):not(.mega-open):not(.menu-open) .logo-img-white { display: block; }
+.header:not(.scrolled):not(.mega-open):not(.menu-open) .logo-img-color { display: none; }
+@media (max-width: 1200px) { .header .logo-img { height: 46px; } }
+@media (max-width: 400px) { .header .logo-img { height: 40px; } }
