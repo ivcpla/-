@@ -833,3 +833,14 @@ nav { padding: 0 max(48px, calc((100% - 1280px) / 2 + 48px)); }
 .header:not(.scrolled):not(.mega-open):not(.menu-open) .logo-img-color { display: none; }
 @media (max-width: 1200px) { .header .logo-img { height: 46px; } }
 @media (max-width: 400px) { .header .logo-img { height: 40px; } }
+
+/* ===== 개인정보 처리방침 (2026-12-11) ===== */
+.privacy-link { font-weight: 700; color: var(--ink); text-decoration: underline; }
+.footer-bottom .privacy-link, .footer-copy .privacy-link { display: inline-block; margin-left: 16px; }
+.privacy-body { max-width: 860px; margin: 0 auto; padding: 56px 24px 80px; font-size: 15px; line-height: 1.85; color: var(--tm); word-break: keep-all; overflow-wrap: anywhere; }
+.privacy-body h2 { font-size: 18px; color: var(--ink); margin: 40px 0 12px; }
+.privacy-body ul { padding-left: 20px; list-style: disc; }
+.privacy-body a { color: var(--blue); text-decoration: underline; }
+.privacy-table { width: 100%; border-collapse: collapse; margin: 8px 0 10px; }
+.privacy-table th, .privacy-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+.privacy-table th { width: 29%; background: var(--gp); font-weight: 600; color: var(--ink); }
